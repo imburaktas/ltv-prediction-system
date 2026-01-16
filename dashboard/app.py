@@ -11,6 +11,7 @@ import plotly.express as px
 import plotly.graph_objects as go
 from plotly.subplots import make_subplots
 import joblib
+import os
 
 # Page config
 st.set_page_config(
@@ -19,27 +20,39 @@ st.set_page_config(
     layout="wide"
 )
 
+# Get the directory where this script is located
+SCRIPT_DIR = os.path.dirname(os.path.abspath(__file__))
+PROJECT_DIR = os.path.dirname(SCRIPT_DIR)
+
 # Load data
 @st.cache_data
 def load_data():
-    users = pd.read_csv('data/processed_users.csv')
-    ua_metrics = pd.read_csv('data/ua_metrics.csv')
-    model_results = pd.read_csv('data/model_results.csv')
+    users = pd.read_csv(os.path.join(PROJECT_DIR, 'data/processed_users.csv'))
+    ua_metrics = pd.read_csv(os.path.join(PROJECT_DIR, 'data/ua_metrics.csv'))
+    model_results = pd.read_csv(os.path.join(PROJECT_DIR, 'data/model_results.csv'))
     return users, ua_metrics, model_results
 
 @st.cache_resource
 def load_model():
-    model = joblib.load('models/ltv_model.pkl')
-    le_source = joblib.load('models/le_source.pkl')
-    le_platform = joblib.load('models/le_platform.pkl')
+    model = joblib.load(os.path.join(PROJECT_DIR, 'models/ltv_model.pkl'))
+    le_source = joblib.load(os.path.join(PROJECT_DIR, 'models/le_source.pkl'))
+    le_platform = joblib.load(os.path.join(PROJECT_DIR, 'models/le_platform.pkl'))
     return model, le_source, le_platform
 
-users, ua_metrics, model_results = load_data()
-model, le_source, le_platform = load_model()
+try:
+    users, ua_metrics, model_results = load_data()
+    model, le_source, le_platform = load_model()
+    data_loaded = True
+except Exception as e:
+    st.error(f"Error loading data: {e}")
+    data_loaded = False
 
 # Header
 st.title("🎮 Player Value & Marketing Intelligence System")
 st.markdown("---")
+
+if not data_loaded:
+    st.stop()
 
 # Sidebar
 st.sidebar.title("📊 Navigation")
