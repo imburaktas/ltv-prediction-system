@@ -2,19 +2,15 @@
 
 A comprehensive data science project for mobile game analytics, focusing on LTV prediction, player segmentation, and user acquisition optimization.
 
-## 📊 Project Overview
+## 📊 Project Include
 
-This project demonstrates key skills required for a Data Scientist role at mobile gaming companies like Peak Games, Supercell, and Zynga.
-
-### Key Components
-
-| Component | Description | Status |
-|-----------|-------------|--------|
-| **LTV Prediction** | Predict player lifetime value using ML models | ✅ Complete |
-| **Player Segmentation** | RFM-based clustering (Whale/Dolphin/Minnow/Free) | ✅ Complete |
-| **UA & ROAS Analysis** | Channel performance, CAC, LTV/CAC optimization | ✅ Complete |
-| **Dashboard** | Interactive Streamlit dashboard | ✅ Complete |
-| **API** | FastAPI endpoint for real-time predictions | ✅ Complete |
+| Component | Description 
+|-----------|-------------
+| **LTV Prediction** | Predict player lifetime value using ML models 
+| **Player Segmentation** | RFM-based clustering (Whale/Dolphin/Minnow/Free) 
+| **UA & ROAS Analysis** | Channel performance, CAC, LTV/CAC optimization 
+| **Dashboard** | Interactive Streamlit dashboard
+| **API** | FastAPI endpoint for real-time predictions 
 
 ## 🚀 Quick Start
 
